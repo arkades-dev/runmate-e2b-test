@@ -1,0 +1,21 @@
+name: runmate-e2b-test
+stack: python
+provider: openai
+# Overridden by the server's OPENAI_MODEL env (minimax) at run time; kept
+# non-empty so `runmate validate` passes.
+model: minimax/minimax-m2.5
+
+instructions: |
+  Tiny Python sample used to validate Runmate's hosted E2B sandbox loop.
+  Keep changes minimal and make sure `python3 -m py_compile app.py` still passes.
+
+# Trivial setup/verify on purpose — base image already has python3, so this
+# isolates the sandbox plumbing (clone → agent → diff) from any toolchain.
+setup:
+  - python3 --version
+verify:
+  - python3 -m py_compile app.py
+
+git:
+  default_branch: main
+  branch_prefix: runmate/
