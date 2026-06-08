@@ -1,11 +1,25 @@
-# runmate-e2b-test
+# runmate-e2b-test — todo API
 
-A throwaway public repo to validate Runmate's hosted E2B sandbox loop.
+A small Express todo API with a Node built-in test suite, used to validate
+Runmate's hosted E2B sandbox loop with a *real* agentic task (multi-file edit,
+`npm install`, a passing test run).
 
-Submit a task against this repo's URL in the dashboard, e.g.:
+```
+src/store.js   in-memory todo store (add / list / get)
+src/app.js     express routes
+src/server.js  entrypoint
+test/          node:test suite
+```
 
-> Add a `goodbye(name)` function to app.py that returns "Goodbye, <name>!",
-> and print it alongside the greeting in `__main__`.
+`npm install && npm test` → green baseline.
 
-Expected: Runmate clones this inside an E2B sandbox, the agent edits `app.py`,
-`python3 -m py_compile app.py` passes, and a diff comes back for review.
+## Suggested task to hand to Runmate
+
+> Add the ability to complete todos and filter by status:
+> 1. In `src/store.js`, add `complete(id)` that sets `done=true` and returns the
+>    updated todo (or `null` if not found).
+> 2. In `src/app.js`, add `POST /todos/:id/complete` returning the completed
+>    todo (404 if it doesn't exist).
+> 3. Make `GET /todos` accept `?status=active|completed` to filter the list.
+> 4. Add tests in `test/` covering the new store method and routes.
+> Keep `npm test` green.

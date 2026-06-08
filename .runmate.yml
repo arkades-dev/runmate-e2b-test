@@ -1,20 +1,20 @@
 name: runmate-e2b-test
-stack: python
+stack: node
 provider: openai
 # Overridden by the server's OPENAI_MODEL env (minimax) at run time; kept
 # non-empty so `runmate validate` passes.
 model: minimax/minimax-m2.5
 
 instructions: |
-  Tiny Python sample used to validate Runmate's hosted E2B sandbox loop.
-  Keep changes minimal and make sure `python3 -m py_compile app.py` still passes.
+  A small Express todo API with a Node built-in (node:test) suite. Make
+  focused, minimal changes. The existing tests in test/ MUST stay green, and
+  any new behavior you add should come with its own tests. Run `npm test`
+  to check yourself before finishing.
 
-# Trivial setup/verify on purpose — base image already has python3, so this
-# isolates the sandbox plumbing (clone → agent → diff) from any toolchain.
 setup:
-  - python3 --version
+  - npm install
 verify:
-  - python3 -m py_compile app.py
+  - npm test
 
 git:
   default_branch: main
