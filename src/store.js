@@ -19,6 +19,13 @@ function createStore() {
     get(id) {
       return todos.find((t) => t.id === id) || null;
     },
+
+    complete(id) {
+      const todo = todos.find((t) => t.id === id);
+      if (!todo) return null;
+      todo.done = true;
+      return todo;
+    },
   };
 }
 
